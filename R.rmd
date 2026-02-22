@@ -1,0 +1,44 @@
+```{r}
+# Libraries installation
+install.packages("reticulate")
+install.packages("ggplot2")
+install.packages("rlang")
+install.packages("tidyverse")
+
+```
+
+```{r}
+# Python integration
+library(reticulate)
+use_virtualenv("./.venv", required = TRUE)
+py_run_file("python.py")
+```
+
+```{r}
+# Data loading
+data <- read.csv("./data/combined_sales_2024.csv")
+length(data[,1])
+```
+
+```{r}
+# 
+data$revenue <- data$unit_price * data$units_sold
+
+summary_by_category <- data %>%
+  group_by(product_category) %>%
+  summarise(
+    total_revenue = sum(revenue),
+    avg_revenue = mean(revenue),
+    sd_revenue = sd(revenue)
+  )
+
+summary_by_category
+
+data
+
+anova_result <- aov(revenue ~ customer_segment, data = data)
+summary(anova_result)
+
+```
+
+
